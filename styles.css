@@ -236,18 +236,32 @@ body { font-size: 16px; }
 @keyframes pixel-teleport{0%,100%{opacity:1;filter:blur(0);transform:translateX(0) scale(1)}35%{opacity:.18;filter:blur(5px);transform:translateX(-20px) scale(.82)}65%{opacity:.35;filter:blur(3px);transform:translateX(12px) scale(.9)}}
 
 
-/* PIXEL NORTE ZM · portada futurista aprobada */
-.hero-banner-section{padding-top:clamp(28px,4vw,54px);padding-bottom:30px;overflow:hidden}
-.hero-banner-container{position:relative;max-width:1480px}
-.hero-banner-link{display:block;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.28),0 0 34px rgba(22,186,255,.12);border:1px solid rgba(64,190,255,.28)}
-.hero-futuristic-banner{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .55s ease}
-.hero-banner-link:hover .hero-futuristic-banner{transform:scale(1.012)}
+/* PIXEL NORTE ZM · portada dividida: texto a la izquierda, banner a la derecha */
+.hero-banner-section{padding-top:clamp(34px,5vw,72px);padding-bottom:30px;overflow:hidden}
+.hero-banner-container{position:relative;max-width:1480px;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(22px,4vw,58px);min-height:clamp(420px,42vw,620px)}
+.hero-copy{position:relative;z-index:1;max-width:590px;padding:clamp(8px,2vw,24px) 0}
+.hero-eyebrow{display:inline-block;color:#ffc94d;font-size:clamp(11px,1vw,14px);font-weight:800;letter-spacing:.22em;margin-bottom:18px}
+.hero-copy h1{margin:0 0 20px;color:#f7fbff;font-size:clamp(34px,4.5vw,68px);line-height:1.02;font-weight:900;letter-spacing:-.04em}
+.hero-copy h1 span{color:#21c5ff;display:block}
+.hero-copy p{max-width:510px;margin:0 0 30px;color:#c8d8ed;font-size:clamp(15px,1.35vw,19px);line-height:1.65}
+.hero-cta{display:inline-flex;align-items:center;gap:18px;padding:14px 24px;border:2px solid #ffc94d;border-radius:999px;color:#fff;font-weight:850;letter-spacing:.04em;text-decoration:none;box-shadow:0 0 22px rgba(255,190,50,.24);transition:transform .2s ease,box-shadow .2s ease}
+.hero-cta span{font-size:26px;line-height:14px;color:#ffc94d}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(255,190,50,.38)}
+.hero-banner-link{display:flex;align-items:center;justify-content:center;position:relative;width:100%;min-width:0;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at center,rgba(16,93,166,.28),rgba(3,15,35,.08) 70%);box-shadow:0 24px 70px rgba(0,0,0,.28),0 0 34px rgba(22,186,255,.12);border:1px solid rgba(64,190,255,.28)}
+.hero-futuristic-banner{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;transition:transform .55s ease}
+.hero-banner-link:hover .hero-futuristic-banner{transform:scale(1.025)}
 .hero-banner-section .hero-bottom{margin-top:26px}
-@media(max-width:680px){
- .hero-banner-section{padding:18px 0 22px}
- .hero-banner-container{padding-left:12px;padding-right:12px}
- .hero-banner-link{border-radius:10px}
- .hero-futuristic-banner{aspect-ratio:16/9;object-fit:contain;background:#06162c}
+@media(max-width:760px){
+ .hero-banner-section{padding:30px 0 22px}
+ .hero-banner-container{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;min-height:0}
+ .hero-copy{padding:10px 0}
+ .hero-eyebrow{font-size:9px;letter-spacing:.12em;margin-bottom:10px}
+ .hero-copy h1{font-size:clamp(22px,6vw,34px);line-height:1.05;margin-bottom:12px}
+ .hero-copy p{font-size:12px;line-height:1.45;margin-bottom:16px}
+ .hero-cta{font-size:10px;gap:6px;padding:9px 10px;border-width:1px}
+ .hero-cta span{font-size:18px}
+ .hero-banner-link{border-radius:12px}
+ .hero-futuristic-banner{width:100%;height:100%;object-fit:contain}
  .hero-banner-section .hero-bottom{margin-top:17px;gap:8px;font-size:9px}
 }
 
@@ -276,3 +290,15 @@ body { font-size: 16px; }
  .pixel-bubble strong{font-size:12px}.pixel-bubble span{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.hero-futuristic-banner{transition:none}.pixel-widget{transition:none}.pixel-widget.pixel-teleporting{opacity:1;filter:none;transform:none}.pixel-bubble{animation:none}}
+
+/* Ajuste Pixel 3: conservar el copy original a la izquierda */
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:28px}
+.hero-copy .hero-cta{text-transform:none;letter-spacing:0;font-size:15px;padding:15px 24px;background:linear-gradient(110deg,#ffd45b,#f3ad32);border:0;color:#102039;box-shadow:0 8px 24px rgba(255,184,48,.24)}
+.hero-copy .hero-cta span{color:#102039}
+.hero-secondary-cta{display:inline-flex;align-items:center;gap:8px;color:#e4efff;text-decoration:none;font-weight:750;font-size:14px}
+.hero-secondary-cta:hover{color:#29c5ff}
+@media(max-width:760px){
+ .hero-actions{gap:10px;margin-top:16px}
+ .hero-copy .hero-cta{font-size:10px;padding:10px 11px}
+ .hero-secondary-cta{font-size:9px;gap:4px}
+}
