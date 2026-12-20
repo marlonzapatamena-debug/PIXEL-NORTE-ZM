@@ -1,19 +1,18 @@
-# PIXEL NORTE ZM — sitio web
+PIXEL NORTE ZM — SITIO WEB
 
-## Archivos
-- `index.html`: contenido y estructura.
-- `styles.css`: diseño adaptable y mejoras de legibilidad.
-- `script.js`: menú móvil, año automático y animaciones accesibles.
-- `assets/`: fotografías y banners de marca.
+Archivos para publicar en GitHub / Netlify:
+- index.html
+- styles.css
+- script.js
+- assets/ (imágenes, logotipo y favicon)
 
-## Publicación con GitHub + Netlify
-1. Crea un repositorio en GitHub (por ejemplo `pixel-norte-zm-web`).
-2. Sube el contenido de esta carpeta a la raíz del repositorio (no subas la carpeta contenedora).
-3. En Netlify, abre el sitio actual y entra a **Site configuration / Build & deploy** o **Project configuration / Build & deploy**.
-4. Selecciona **Link repository** y autoriza GitHub.
-5. Elige el repositorio y configura:
-   - Build command: vacío
-   - Publish directory: `.`
-6. Guarda. Cada `push` a la rama principal publicará los cambios automáticamente.
+Para publicar: sube el contenido de esta carpeta a la raíz del repositorio conectado a Netlify.
 
-No se incluyen claves, contraseñas ni tokens. Mantén el sitio actual de Netlify y conecta ese sitio al repositorio para conservar su URL.
+Notas de esta actualización:
+- Se integró el logotipo oficial PNZM en encabezado, sección de marca y pie de página.
+- Se actualizó el favicon.
+- Se ajustó la presentación del fundador a “Ingeniero Informático y diseñador web”.
+- Se incorporó un mapa con referencia pública en la Plaza de Armas de Salitral; no se muestra domicilio particular.
+- Se añadieron microinteracciones suaves y estados de enfoque accesibles.
+- Se conservaron los planes, precios, fotografías, banner institucional y enlaces de contacto existentes.
+- Dominio y hosting se cotizan por separado.
