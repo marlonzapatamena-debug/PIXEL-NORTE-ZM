@@ -207,7 +207,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   const teleport = () => {
     if (!panel.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     widget.classList.add('pixel-teleporting');
-    paintMessage('¡Bzzzt! ¡Cambio de posición!', '¡No me pierdas de vista! Estoy vigilando que todo funcione de maravilla.');
+    paintMessage('¡Bzzzt!', '¡No me pierdas de vista!');
     if (audioReady) playTone(520, .12);
     window.setTimeout(() => {
       side = side === 'right' ? 'left' : 'right';
@@ -215,7 +215,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
       widget.classList.remove('pixel-teleporting');
     }, 360);
   };
-  teleportTimer = window.setInterval(teleport, 10000);
+  teleportTimer = window.setInterval(teleport, 30000);
   resetIdle();
   window.addEventListener('pagehide', () => {
     window.clearInterval(teleportTimer);

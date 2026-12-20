@@ -264,7 +264,7 @@ body { font-size: 16px; }
 .pixel-bubble span{display:block;color:#d7eafa;font-size:12px;line-height:1.5}
 .pixel-bubble[hidden]{display:none}
 .pixel-widget.pixel-left .pixel-bubble{border-radius:16px 16px 16px 5px}
-.pixel-widget.pixel-teleporting{opacity:.22;filter:blur(4px);transform:scale(.9)}
+.pixel-widget.pixel-teleporting{opacity:.12;filter:blur(7px) brightness(1.8);transform:scale(.86)}
 .pixel-widget.pixel-left .pixel-panel{align-self:flex-start}
 @keyframes pixel-bubble-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:680px){
