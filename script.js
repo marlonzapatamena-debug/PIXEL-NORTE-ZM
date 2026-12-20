@@ -36,80 +36,77 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 }
 
 
-// NEXO: asistente interactivo, sonido original y teletransporte accesible
+// PIXEL: compañero digital con mensajes contextuales y personalidad propia
 (() => {
-  const widget = document.querySelector('.nexo-widget');
-  const launcher = document.querySelector('.nexo-launcher');
-  const panel = document.querySelector('#nexo-panel');
-  const close = document.querySelector('.nexo-close');
-  if (!widget || !launcher || !panel) return;
+  const launcher = document.querySelector('.pixel-launcher');
+  const panel = document.querySelector('#pixel-panel');
+  const close = document.querySelector('.pixel-close');
+  const messageTitle = document.querySelector('.pixel-message strong');
+  const messageText = document.querySelector('.pixel-message p');
+  if (!launcher || !panel) return;
 
-  let audioContext = null;
-  let soundEnabled = false;
-  let teleportTimer = null;
-  let side = 'right';
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  const beep = (kind = 'tap') => {
-    if (!soundEnabled) return;
-    try {
-      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-      if (audioContext.state === 'suspended') audioContext.resume();
-      const now = audioContext.currentTime;
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(kind === 'teleport' ? 620 : 760, now);
-      osc.frequency.exponentialRampToValueAtTime(kind === 'teleport' ? 1080 : 520, now + 0.12);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-      osc.connect(gain); gain.connect(audioContext.destination);
-      osc.start(now); osc.stop(now + 0.17);
-    } catch (_) { /* El asistente funciona aunque el navegador no permita audio. */ }
+  const greetings = [
+    ['¡Ey! ¡Tenemos visita! Soy PIXEL. 🤖', '¡Vamos a explorar algo interesante! Estoy aquí para ayudarte a llevar tu negocio al mundo digital.'],
+    ['¡Qué bueno verte por aquí otra vez!', 'Tengo nuevas ideas digitales. ¿Listo para darle más fuerza a tu negocio?'],
+    ['¡Hola! Soy PIXEL, tu compañero digital.', '¡Vamos a crear algo increíble! Dime qué necesitas y te guío.']
+  ];
+  let section = 'inicio';
+  let greeted = false;
+  const sectionMessages = {
+    inicio: ['¡Bienvenido a PIXEL NORTE ZM!', 'Estoy listo para mostrarte cómo podemos impulsar tu presencia digital.'],
+    servicios: ['¡Veo que estás explorando los servicios!', 'Una buena web debe adaptarse a tu negocio. Echa un vistazo y encuentra lo que necesitas.'],
+    planes: ['¡Buena elección! 🚀', 'Una página web puede ser el comienzo de algo grande. Compara los planes y elige el ideal para ti.'],
+    nosotros: ['¡Me gusta la curiosidad!', 'Detrás de PIXEL NORTE ZM hay pasión por la tecnología y las soluciones digitales.'],
+    contacto: ['¡Estamos a un mensaje de distancia!', 'Cuéntanos tu idea. Te ayudaremos a convertirla en un proyecto digital.']
   };
-
+  const playTone = (frequency = 660, duration = 0.09) => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx(); const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(frequency, ctx.currentTime);
+      gain.gain.setValueAtTime(0.035, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + duration);
+      osc.onended = () => ctx.close();
+    } catch (_) {}
+  };
+  const showMessage = (title, text) => { if (messageTitle) messageTitle.textContent = title; if (messageText) messageText.textContent = text; };
   const setOpen = (open) => {
     panel.hidden = !open;
     launcher.setAttribute('aria-expanded', String(open));
-    launcher.setAttribute('aria-label', open ? 'Cerrar asistente NEXO' : 'Abrir asistente NEXO');
-    widget.classList.toggle('nexo-panel-open', open);
-    if (open) beep('open');
-    if (!open) beep('close');
+    launcher.setAttribute('aria-label', open ? 'Cerrar asistente PIXEL' : 'Abrir asistente PIXEL');
+    if (open) {
+      if (!greeted) {
+        let returning = false;
+        try { returning = localStorage.getItem('pnzm-pixel-visited') === 'yes'; localStorage.setItem('pnzm-pixel-visited', 'yes'); } catch (_) {}
+        const choices = greetings.slice(returning ? 1 : 0);
+        const greeting = choices[Math.floor(Math.random() * choices.length)];
+        showMessage(greeting[0], greeting[1]); greeted = true;
+      } else {
+        const m = sectionMessages[section] || sectionMessages.inicio; showMessage(m[0], m[1]);
+      }
+      playTone(740, .08);
+    }
   };
-
-  const teleport = () => {
-    if (panel.hidden === false || document.hidden || reducedMotion.matches) return;
-    side = side === 'right' ? 'left' : 'right';
-    widget.classList.remove('nexo-left', 'nexo-right', 'nexo-teleporting');
-    widget.classList.add(side === 'left' ? 'nexo-left' : 'nexo-right');
-    // Reinicia la animación breve de destello sin mover el panel abierto.
-    void widget.offsetWidth;
-    widget.classList.add('nexo-teleporting');
-    beep('teleport');
-    window.setTimeout(() => widget.classList.remove('nexo-teleporting'), 700);
-  };
-
-  // El audio se habilita solo después de una interacción real del visitante.
-  launcher.addEventListener('pointerdown', () => { soundEnabled = true; }, { once: true });
-  launcher.addEventListener('click', () => setOpen(panel.hidden));
+  launcher.addEventListener('click', () => { setOpen(panel.hidden); launcher.classList.remove('pixel-teleport'); });
   close?.addEventListener('click', () => setOpen(false));
-  panel.addEventListener('click', (event) => event.stopPropagation());
-  document.addEventListener('pointerdown', (event) => {
-    if (!panel.hidden && !widget.contains(event.target)) setOpen(false);
-  });
-  panel.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !panel.hidden) setOpen(false);
-  });
+  panel.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('click', (event) => { if (!panel.hidden && !panel.contains(event.target) && !launcher.contains(event.target)) setOpen(false); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
 
-  if (!reducedMotion.matches) teleportTimer = window.setInterval(teleport, 10000);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) widget.classList.remove('nexo-teleporting');
-  });
-  reducedMotion.addEventListener?.('change', (event) => {
-    if (event.matches) widget.classList.remove('nexo-teleporting');
-  });
+  const sectionIds = ['inicio', 'servicios', 'planes', 'nosotros', 'contacto'];
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) section = entry.target.id; });
+    }, { rootMargin: '-35% 0px -45% 0px', threshold: 0 });
+    sectionIds.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+  }
+  // Pequeño teletransporte decorativo; no altera la posición ni la experiencia móvil.
+  const teleport = () => {
+    if (panel.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      launcher.classList.add('pixel-teleport'); playTone(520, .07);
+      window.setTimeout(() => launcher.classList.remove('pixel-teleport'), 650);
+    }
+  };
+  window.setInterval(teleport, 12000);
 })();

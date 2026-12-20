@@ -143,7 +143,7 @@ body { font-size: 16px; }
 
 
 /* =========================================================
-   PIXEL NORTE ZM · SERVICIOS FUTURISTAS + MASCOTA NEXO
+   PIXEL NORTE ZM · SERVICIOS FUTURISTAS + MASCOTA PIXEL
    ========================================================= */
 .service-grid{gap:20px}
 .service-card{
@@ -200,90 +200,37 @@ body { font-size: 16px; }
 .about-symbol{gap:0}
 .about-brand-logo{display:block;margin:auto}
 
-/* NEXO · mascota flotante animada y panel de orientación */
-.nexo-widget{position:fixed;right:22px;bottom:96px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:14px;font-family:var(--font)}
-.nexo-launcher{
-  position:relative;width:88px;height:104px;border:1px solid rgba(91,211,255,.5);border-radius:48px 48px 25px 25px;
-  background:radial-gradient(circle at 50% 25%,#174d76,#07172d 72%);
-  box-shadow:0 12px 35px rgba(0,0,0,.28),0 0 26px rgba(22,186,255,.22),inset 0 0 18px rgba(22,186,255,.14);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;
-  transition:transform .3s,box-shadow .3s;animation:nexo-hover 4s ease-in-out infinite;
-}
-.nexo-launcher:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 34px rgba(22,186,255,.38)}
-.nexo-bot{position:relative;display:block;width:62px;height:69px;filter:drop-shadow(0 0 8px rgba(22,186,255,.24))}
-.nexo-antenna{position:absolute;top:0;left:29px;width:4px;height:12px;background:#8deaff;border-radius:5px}
-.nexo-antenna:after{content:"";position:absolute;width:8px;height:8px;left:-2px;top:-5px;border-radius:50%;background:#ffd66e;box-shadow:0 0 10px #ffd66e}
-.nexo-head{position:absolute;left:7px;top:10px;width:48px;height:37px;border:2px solid #9cecff;border-radius:15px 15px 12px 12px;background:linear-gradient(145deg,#d9f7ff,#4b9fca 35%,#102d4b 78%);box-shadow:inset 0 -5px 10px rgba(0,0,0,.3),0 0 13px rgba(22,186,255,.4)}
-.nexo-head i{position:absolute;top:12px;width:7px;height:8px;border-radius:50%;background:#071b32;box-shadow:0 0 8px #1dcaff}
-.nexo-head i:first-child{left:10px}.nexo-head i:nth-child(2){right:10px}
-.nexo-head b{position:absolute;left:18px;bottom:6px;width:10px;height:3px;border-radius:5px;background:#ffd66e;box-shadow:0 0 6px #ffd66e}
-.nexo-ear{position:absolute;top:22px;width:8px;height:15px;border-radius:4px;background:linear-gradient(#ffd66e,#b27a1c);box-shadow:0 0 8px rgba(247,200,67,.4)}
-.ear-left{left:1px}.ear-right{right:1px}
-.nexo-body{position:absolute;left:19px;top:49px;width:25px;height:18px;border:1px solid #73dfff;border-radius:7px 7px 9px 9px;background:linear-gradient(145deg,#bcefff,#17466b 70%);box-shadow:0 0 10px rgba(22,186,255,.3)}
-.nexo-body i{position:absolute;left:9px;top:5px;width:6px;height:6px;border-radius:50%;background:#ffd66e;box-shadow:0 0 8px #ffd66e}
-.nexo-arm{position:absolute;top:51px;width:7px;height:17px;border-radius:5px;background:linear-gradient(#9cecff,#23628b);transform-origin:top center}
-.arm-left{left:11px;transform:rotate(20deg);animation:nexo-wave 3.2s ease-in-out infinite}
-.arm-right{right:11px;transform:rotate(-20deg)}
-.nexo-launch-label{position:absolute;bottom:7px;color:#d9f7ff;font-size:10px;font-weight:800;letter-spacing:.04em}
-.nexo-pulse{position:absolute;inset:-5px;border:1px solid rgba(70,205,255,.35);border-radius:52px 52px 28px 28px;animation:nexo-pulse 2.8s ease-out infinite;pointer-events:none}
-.nexo-panel{width:min(340px,calc(100vw - 34px));overflow:hidden;border:1px solid rgba(74,203,255,.42);border-radius:18px;background:linear-gradient(155deg,#102b49,#07172c 75%);color:#edf8ff;box-shadow:0 22px 65px rgba(0,0,0,.38),0 0 32px rgba(22,186,255,.16);animation:nexo-panel-in .25s ease-out}
-.nexo-panel[hidden]{display:none}
-.nexo-panel-head{display:flex;align-items:center;gap:10px;padding:16px 17px;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(100deg,rgba(22,186,255,.13),rgba(247,200,67,.06))}
-.nexo-status{width:9px;height:9px;border-radius:50%;background:#54e0a0;box-shadow:0 0 10px #54e0a0}
-.nexo-panel-head div{display:grid;gap:3px;flex:1}
-.nexo-panel-head strong{font:800 15px var(--display);letter-spacing:.12em;color:#fff}
-.nexo-panel-head small{font-size:10px;color:#9fb8d0}
-.nexo-close{border:0;background:transparent;color:#c9e5f5;font-size:25px;cursor:pointer}
-.nexo-message{padding:17px 18px 8px}
-.nexo-message strong{color:#ffe08a;font-size:15px}
-.nexo-message p{margin:8px 0 12px;color:#c2d5e6;font-size:13px;line-height:1.65}
-.nexo-actions{display:grid;gap:8px;padding:0 18px 14px}
-.nexo-actions a{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1px solid rgba(95,205,255,.24);border-radius:9px;background:rgba(20,62,94,.42);color:#dff7ff;font-size:12px;font-weight:800;transition:background .2s,border-color .2s,transform .2s}
-.nexo-actions a:hover{background:rgba(22,186,255,.18);border-color:#4acbff;transform:translateX(3px)}
-.nexo-actions a span{color:#ffd66e}
-.nexo-actions .nexo-contact{background:linear-gradient(110deg,#f8d36c,#eab52f);color:#102039;border-color:transparent}
-.nexo-actions .nexo-contact span{color:#102039}
-.nexo-footnote{margin:0;padding:0 18px 16px;color:#829bb4;font-size:10px}
-@keyframes nexo-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
-@keyframes nexo-wave{0%,75%,100%{transform:rotate(20deg)}84%,92%{transform:rotate(65deg)}}
-@keyframes nexo-pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.12);opacity:0}}
-@keyframes nexo-panel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:680px){.nexo-widget{right:12px;bottom:86px}.nexo-launcher{width:76px;height:94px}.nexo-panel{width:min(320px,calc(100vw - 24px))}}
-@media(prefers-reduced-motion:reduce){.service-card,.service-card:before,.service-icon,.nexo-launcher,.nexo-pulse,.nexo-panel,.nexo-arm{animation:none!important;transition:none!important}.service-card:hover{transform:none}}
+/* PIXEL · mascota flotante animada y panel de orientación */
+ .pixel-widget{position:fixed;right:22px;bottom:96px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:14px;font-family:var(--font)}
+ .pixel-launcher{position:relative;width:96px;height:112px;padding:0 0 17px;border:1px solid rgba(91,211,255,.5);border-radius:48px 48px 25px 25px;background:radial-gradient(circle at 50% 25%,#174d76,#07172d 72%);box-shadow:0 12px 35px rgba(0,0,0,.28),0 0 26px rgba(22,186,255,.22),inset 0 0 18px rgba(22,186,255,.14);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform .3s,box-shadow .3s;animation:pixel-hover 4s ease-in-out infinite;overflow:visible}
+ .pixel-launcher:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 34px rgba(22,186,255,.38)}
+ .pixel-mascot{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:94px;height:94px;object-fit:cover;object-position:28% 42%;border-radius:48%;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35));pointer-events:none}
+ .pixel-launch-label{position:absolute;bottom:7px;color:#d9f7ff;font-size:10px;font-weight:800;letter-spacing:.04em}
+ .pixel-pulse{position:absolute;inset:-5px;border:1px solid rgba(70,205,255,.35);border-radius:52px 52px 28px 28px;animation:pixel-pulse 2.8s ease-out infinite;pointer-events:none}
+.pixel-panel{width:min(340px,calc(100vw - 34px));max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;border:1px solid rgba(74,203,255,.42);border-radius:18px;background:linear-gradient(155deg,#102b49,#07172c 75%);color:#edf8ff;box-shadow:0 22px 65px rgba(0,0,0,.38),0 0 32px rgba(22,186,255,.16);animation:pixel-panel-in .25s ease-out}
+.pixel-panel[hidden]{display:none}
+.pixel-panel-head{display:flex;align-items:center;gap:10px;padding:16px 17px;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(100deg,rgba(22,186,255,.13),rgba(247,200,67,.06))}
+.pixel-status{width:9px;height:9px;border-radius:50%;background:#54e0a0;box-shadow:0 0 10px #54e0a0}
+.pixel-panel-head div{display:grid;gap:3px;flex:1}
+.pixel-panel-head strong{font:800 15px var(--display);letter-spacing:.12em;color:#fff}
+.pixel-panel-head small{font-size:10px;color:#9fb8d0}
+.pixel-close{border:0;background:transparent;color:#c9e5f5;font-size:25px;cursor:pointer}
+.pixel-message{padding:17px 18px 8px}
+.pixel-message strong{color:#ffe08a;font-size:15px}
+.pixel-message p{margin:8px 0 12px;color:#c2d5e6;font-size:13px;line-height:1.65}
+.pixel-actions{display:grid;gap:8px;padding:0 18px 14px}
+.pixel-actions a{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1px solid rgba(95,205,255,.24);border-radius:9px;background:rgba(20,62,94,.42);color:#dff7ff;font-size:12px;font-weight:800;transition:background .2s,border-color .2s,transform .2s}
+.pixel-actions a:hover{background:rgba(22,186,255,.18);border-color:#4acbff;transform:translateX(3px)}
+.pixel-actions a span{color:#ffd66e}
+.pixel-actions .pixel-contact{background:linear-gradient(110deg,#f8d36c,#eab52f);color:#102039;border-color:transparent}
+.pixel-actions .pixel-contact span{color:#102039}
+.pixel-footnote{margin:0;padding:0 18px 16px;color:#829bb4;font-size:10px}
+@keyframes pixel-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes pixel-wave{0%,75%,100%{transform:rotate(20deg)}84%,92%{transform:rotate(65deg)}}
+@keyframes pixel-pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.12);opacity:0}}
+@keyframes pixel-panel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){.pixel-widget{right:12px;bottom:86px}.pixel-launcher{width:76px;height:94px}.pixel-mascot{width:78px;height:78px;top:-7px}.pixel-panel{width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 130px)}}
+@media(prefers-reduced-motion:reduce){.service-card,.service-card:before,.service-icon,.pixel-launcher,.pixel-pulse,.pixel-panel,.pixel-arm{animation:none!important;transition:none!important}.service-card:hover{transform:none}}
 
-
-/* PIXEL NORTE ZM · actualización de legibilidad y aprovechamiento del espacio */
-.hero-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,4vw,58px)}
-.hero-banner-wrap{width:100%;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative}
-.hero-banner-link{display:block;width:100%;border-radius:18px;overflow:hidden;border:1px solid rgba(69,190,255,.35);box-shadow:0 24px 65px rgba(0,0,0,.38),0 0 35px rgba(0,163,255,.16);transition:transform .35s,box-shadow .35s}
-.hero-banner-link:hover{transform:translateY(-5px);box-shadow:0 30px 75px rgba(0,0,0,.42),0 0 42px rgba(0,190,255,.25)}
-.hero-banner-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.banner-caption{font-size:11px;letter-spacing:.2em;text-align:right;color:#9bb7d4;font-weight:800}
-.eyebrow{font-size:clamp(12px,1vw,14px);letter-spacing:.14em}
-.hero-lead{font-size:clamp(16px,1.35vw,19px);line-height:1.75}
-.hero-bottom{font-size:12px;gap:clamp(12px,2vw,22px)}
-.trust-inner p{font-size:12px}.trust-inner span{font-size:12px}
-.section-heading h2,.about-copy h2{font-size:clamp(40px,4.8vw,60px)}
-.section-heading>p:last-child,.about-copy>p:not(.eyebrow){font-size:18px;line-height:1.8}
-.service-grid{gap:20px}.service-card{padding:34px 31px;min-height:250px;border-radius:13px}
-.service-icon{width:54px;height:54px;font-size:28px;margin-bottom:23px}
-.service-card h3{font-size:20px;line-height:1.35}.service-card p{font-size:16px;line-height:1.75}.service-card a{font-size:14px}
-.plan-kicker{font-size:11px}.price-card{padding:36px 31px;border-radius:13px}.price-card h3{font-size:24px}.price{font-size:55px}.price-desc{font-size:15px;line-height:1.7}.price-card li{font-size:14px;line-height:1.65;padding-bottom:13px}
-.popular-label{font-size:10px}.maintenance h3{font-size:19px}.maintenance p:not(.plan-kicker){font-size:14px;line-height:1.65}.maintenance>a{font-size:14px}.pricing-note{font-size:13px;line-height:1.7}
-.nexo-panel-head small{font-size:13px}.nexo-panel-head strong{font-size:17px}.nexo-message strong{font-size:19px}.nexo-message p{font-size:16px;line-height:1.7}.nexo-actions a{font-size:15px;padding:13px 14px}.nexo-footnote{font-size:13px;line-height:1.5}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-banner-wrap{max-width:760px;margin:10px auto 0}.hero-copy{max-width:760px}}
-@media(max-width:680px){.hero-banner-image{aspect-ratio:16/9}.banner-caption{font-size:9px}.section-heading>p:last-child,.about-copy>p:not(.eyebrow){font-size:16px}.service-card{padding:27px 24px}.service-card h3{font-size:19px}.service-card p{font-size:15px}.price-card{padding:30px 24px}.price-card li{font-size:13px}.nexo-panel-head small{font-size:12px}.nexo-message strong{font-size:18px}.nexo-message p{font-size:15px}.nexo-actions a{font-size:14px}.nexo-footnote{font-size:12px}}
-
-/* NEXO: teletransporte lateral, destello y pausa durante la conversación */
-.nexo-widget{transition:left .45s ease,right .45s ease;will-change:left,right}
-.nexo-widget.nexo-left{left:22px;right:auto;align-items:flex-start}
-.nexo-widget.nexo-right{left:auto;right:22px;align-items:flex-end}
-.nexo-widget.nexo-teleporting:before{content:"";position:absolute;inset:-18px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(76,207,255,.48),rgba(20,143,255,.16) 42%,transparent 72%);animation:nexo-teleport-flash .65s ease-out both}
-.nexo-widget.nexo-teleporting .nexo-launcher{animation:nexo-teleport-pop .65s ease-out both}
-.nexo-widget.nexo-left .nexo-panel{align-self:flex-start}
-.nexo-widget.nexo-right .nexo-panel{align-self:flex-end}
-.nexo-launcher:focus-visible,.nexo-close:focus-visible,.nexo-actions a:focus-visible{outline:3px solid #70dcff;outline-offset:4px}
-@keyframes nexo-teleport-flash{0%{opacity:0;transform:scale(.55)}35%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.35)}}
-@keyframes nexo-teleport-pop{0%{opacity:.55;filter:brightness(2.2);transform:scale(.88)}45%{opacity:1;filter:brightness(1.45);transform:scale(1.04)}100%{opacity:1;filter:none;transform:scale(1)}}
-@media(max-width:680px){.nexo-widget.nexo-left{left:12px;right:auto}.nexo-widget.nexo-right{left:auto;right:12px}.nexo-widget.nexo-left .nexo-panel{max-width:calc(100vw - 24px)}}
-@media(prefers-reduced-motion:reduce){.nexo-widget,.nexo-widget:before,.nexo-widget .nexo-launcher{transition:none!important;animation:none!important}.nexo-widget.nexo-teleporting:before{display:none}}
+.pixel-teleport{animation:pixel-teleport .62s ease-in-out!important}
+@keyframes pixel-teleport{0%,100%{opacity:1;filter:blur(0);transform:translateX(0) scale(1)}35%{opacity:.18;filter:blur(5px);transform:translateX(-20px) scale(.82)}65%{opacity:.35;filter:blur(3px);transform:translateX(12px) scale(.9)}}

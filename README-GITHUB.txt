@@ -16,6 +16,3 @@ Notas de esta actualización:
 - Se añadieron microinteracciones suaves y estados de enfoque accesibles.
 - Se conservaron los planes, precios, fotografías, banner institucional y enlaces de contacto existentes.
 - Dominio y hosting se cotizan por separado.
-
-
-ACTUALIZACION 2027: banner tecnologico oficial en assets/banner-tecnologico-pnzm.webp; mejoras de legibilidad y espaciado; NEXO con cierre al tocar fuera, sonido original tras interaccion y teletransporte lateral cada 10 segundos (pausado al abrir el panel y desactivado con movimiento reducido).
