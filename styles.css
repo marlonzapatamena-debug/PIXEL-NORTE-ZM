@@ -98,20 +98,3 @@ body { font-size: 16px; }
   .founder-campus figcaption { font-size: 13px; }
   .floating-wa span { font-size: 12px; }
 }
-
-
-/* Identidad de marca: nombre y descriptor más visibles */
-.brand-copy strong {
-  font-size: clamp(20px, 1.8vw, 23px);
-  line-height: 1.15;
-  letter-spacing: .035em;
-}
-.brand-copy small {
-  font-size: 11px;
-  line-height: 1.4;
-  letter-spacing: .24em;
-}
-@media (max-width: 680px) {
-  .brand-copy strong { font-size: 18px; }
-  .brand-copy small { font-size: 10px; letter-spacing: .2em; }
-}
