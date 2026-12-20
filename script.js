@@ -34,3 +34,25 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 } else {
   revealItems.forEach((item) => item.classList.add('visible'));
 }
+
+
+// NEXO: panel de bienvenida y accesos útiles
+(() => {
+  const launcher = document.querySelector('.nexo-launcher');
+  const panel = document.querySelector('#nexo-panel');
+  const close = document.querySelector('.nexo-close');
+  if (!launcher || !panel) return;
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    launcher.setAttribute('aria-expanded', String(open));
+    launcher.setAttribute('aria-label', open ? 'Cerrar asistente NEXO' : 'Abrir asistente NEXO');
+  };
+  launcher.addEventListener('click', () => setOpen(panel.hidden));
+  close?.addEventListener('click', () => setOpen(false));
+  panel.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+})();
